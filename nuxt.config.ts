@@ -1,12 +1,11 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
-    '@nuxt/ui'
+    '@nuxt/ui',
   ],
 
   devtools: {
-    enabled: true
+    enabled: true,
   },
 
   css: ['~/assets/css/main.css'],
@@ -16,13 +15,13 @@ export default defineNuxtConfig({
       rules: {
         'no-unknown-classes': 'error',
         'no-conflicting-classes': 'error',
-        'no-palette-colors': 'error'
-      }
-    }
+        'no-palette-colors': 'error',
+      },
+    },
   },
 
   routeRules: {
-    '/': { prerender: true }
+    '/': { prerender: true },
   },
 
   compatibilityDate: '2026-06-30',
@@ -31,8 +30,23 @@ export default defineNuxtConfig({
     config: {
       stylistic: {
         commaDangle: 'never',
-        braceStyle: '1tbs'
-      }
-    }
-  }
-})
+        braceStyle: '1tbs',
+      },
+    },
+  },
+
+  ssr: false,
+
+  runtimeConfig: {
+    neon: {
+      dbUrl: process.env.NUXT_NEON_DB_URL,
+    },
+    public: {
+      neon: {
+        apiUrl: process.env.NUXT_PUBLIC_NEON_API_URL,
+        authUrl: process.env.NUXT_PUBLIC_NEON_AUTH_URL,
+        jwksUrl: process.env.NUXT_PUBLIC_NEON_JWKS_URL,
+      },
+    },
+  },
+});
