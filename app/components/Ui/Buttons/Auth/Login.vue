@@ -4,7 +4,7 @@ const client = useNeonClient();
 async function login() {
   await client.auth.signIn.social({
     provider: 'google',
-    callbackURL: window.location.href,
+    callbackURL: '/auth/callback?referer=' + window.location.pathname,
   });
 }
 </script>

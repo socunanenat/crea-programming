@@ -3,18 +3,16 @@
 
 <template>
   <UApp>
-    <UHeader>
+    <UHeader title="CREA" :toggle="false">
       <template #right>
         <AuthUser />
       </template>
     </UHeader>
 
-    <UMain class="mb-13">
-      <UContainer class="mt-7">
-        <UPage>
-          <slot />
-        </UPage>
-      </UContainer>
+    <UMain>
+      <UPage>
+        <slot />
+      </UPage>
     </UMain>
   </UApp>
 </template>
