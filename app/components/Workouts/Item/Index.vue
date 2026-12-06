@@ -18,7 +18,10 @@ defineProps<Workout>();
         label="Edit"
         variant="link"
         @click="$emit('edit')"
-        class="justify-end"
+      />
+      <WorkoutsItemDelete
+        :date="date"
+        @delete="$emit('delete')"
       />
     </template>
 

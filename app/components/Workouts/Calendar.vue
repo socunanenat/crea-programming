@@ -25,7 +25,7 @@ function addWorkout() {
 
 async function saveWorkout(editedWorkout: WorkoutSchema) {
   if (!dateWorkout.value) {
-    console.warn('Trying to save an empty workout without.');
+    console.warn('Trying to save an empty workout.');
     return;
   }
 
@@ -48,6 +48,25 @@ async function saveWorkout(editedWorkout: WorkoutSchema) {
   dateWorkout.value.description = workout?.description || '';
   editing.value = false;
 }
+
+async function deleteWorkout() {
+  if (!dateWorkout.value?.id) {
+    console.warn('Trying to delete a non-existing workout.');
+    return;
+  }
+
+  await client
+    .from('workout')
+    .delete()
+    .eq('id', dateWorkout.value.id)
+    .select()
+    .single();
+
+  workouts.value.splice(
+    workouts.value.findIndex(({ id }) => id === dateWorkout.value?.id),
+    1,
+  );
+}
 </script>
 
 <template>
@@ -69,6 +88,7 @@ async function saveWorkout(editedWorkout: WorkoutSchema) {
       v-else-if="dateWorkout"
       v-bind="dateWorkout"
       @edit="editing = true"
+      @delete="deleteWorkout"
     />
 
     <UButton v-else
