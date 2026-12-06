@@ -1,0 +1,80 @@
+<script setup lang="ts">
+import { parseDate, today, getLocalTimeZone } from '@internationalized/date';
+
+const client = useNeonClient();
+
+const date = shallowRef(today(getLocalTimeZone()));
+
+const editing = shallowRef(false);
+const workouts = useState<Workout[]>('workouts');
+
+const dateWorkout = computed(
+  () => workouts.value.find(
+    workout => parseDate(workout.date).compare(date.value) === 0
+  ),
+);
+
+function addWorkout() {
+  workouts.value.push({
+    date: date.value.toString(),
+    description: '',
+  });
+
+  editing.value = true;
+}
+
+async function saveWorkout(editedWorkout: WorkoutSchema) {
+  if (!dateWorkout.value) {
+    console.warn('Trying to save an empty workout without.');
+    return;
+  }
+
+  const { data: workout, error } = await client
+    .from('workout')
+    .upsert({
+      ...dateWorkout.value,
+      ...editedWorkout,
+    }, {
+      onConflict: 'id',
+    })
+    .select()
+    .single();
+
+  if (error) {
+    return;
+  }
+
+  dateWorkout.value.id = workout?.id;
+  dateWorkout.value.description = workout?.description || '';
+  editing.value = false;
+}
+</script>
+
+<template>
+  <div class="flex flex-col">
+    <UCalendar
+      v-model="date"
+      :disabled="editing"
+      preventDeselect
+    />
+
+    <WorkoutsItemForm
+      v-if="dateWorkout && editing"
+      v-bind="dateWorkout"
+      @discard="editing = false"
+      @submitted="saveWorkout"
+    />
+
+    <WorkoutsItem
+      v-else-if="dateWorkout"
+      v-bind="dateWorkout"
+      @edit="editing = true"
+    />
+
+    <UButton v-else
+      label="Add workout"
+      @click="addWorkout"
+      class="justify-center"
+    />
+  </div>
+</template>

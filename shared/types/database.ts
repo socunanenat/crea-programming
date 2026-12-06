@@ -9,21 +9,81 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      result: {
+        Row: {
+          date: string
+          description: string | null
+          id: number
+          user_id: number
+          workout_id: number
+        }
+        Insert: {
+          date: string
+          description?: string | null
+          id?: number
+          user_id: number
+          workout_id: number
+        }
+        Update: {
+          date?: string
+          description?: string | null
+          id?: number
+          user_id?: number
+          workout_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "result_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "result_workout_id_fkey"
+            columns: ["workout_id"]
+            isOneToOne: false
+            referencedRelation: "workout"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user: {
         Row: {
           email: string
+          id: number
           role: Database["public"]["Enums"]["user_role"] | null
           user_id: string | null
         }
         Insert: {
           email: string
+          id?: number
           role?: Database["public"]["Enums"]["user_role"] | null
           user_id?: string | null
         }
         Update: {
           email?: string
+          id?: number
           role?: Database["public"]["Enums"]["user_role"] | null
           user_id?: string | null
+        }
+        Relationships: []
+      }
+      workout: {
+        Row: {
+          date: string
+          description: string | null
+          id: number
+        }
+        Insert: {
+          date: string
+          description?: string | null
+          id?: number
+        }
+        Update: {
+          date?: string
+          description?: string | null
+          id?: number
         }
         Relationships: []
       }

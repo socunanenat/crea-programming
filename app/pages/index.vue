@@ -1,7 +1,15 @@
 <script setup lang="ts">
+const client = useNeonClient();
+
+const { data: workouts } = await client.from('workout').select().order('date');
+
+useState('workouts', () => workouts);
 </script>
 
 <template>
-  <div class="flex gap-3 items-center">
+  <div>
+    <UContainer>
+      <WorkoutsCalendar />
+    </UContainer>
   </div>
 </template>
