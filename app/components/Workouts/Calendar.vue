@@ -1,8 +1,15 @@
 <script setup lang="ts">
-import { CalendarDate } from '@internationalized/date';
+import { CalendarDate, type DateValue } from '@internationalized/date';
 
 const date = defineModel<CalendarDate>({ required: true });
-defineProps<{ editing: boolean }>();
+const { workouts } = defineProps<{
+  workouts: Workout[];
+  editing: boolean;
+}>();
+
+function showChip(day: DateValue) {
+  return date.value.compare(day) !== 0 && workouts.some(({ date }) => date === day.toString())
+}
 </script>
 
 <template>
@@ -21,7 +28,13 @@ defineProps<{ editing: boolean }>();
         :weekStartsOn="1"
         preventDeselect
         :disabled="editing"
-      />
+      >
+        <template #day="{ day }">
+          <UChip :show="showChip(day)" color="secondary">
+            {{ day.day }}
+          </UChip>
+        </template>
+      </UCalendar>
     </template>
   </UCollapsible>
 </template>

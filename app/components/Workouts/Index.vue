@@ -73,6 +73,7 @@ async function deleteWorkout() {
   <div class="min-h-0 flex-1 flex flex-col">
     <WorkoutsCalendar
       v-model="date"
+      :workouts="workouts"
       :editing="editing"
       class="py-6"
     />
