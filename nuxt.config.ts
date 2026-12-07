@@ -39,14 +39,11 @@ export default defineNuxtConfig({
   ssr: false,
 
   runtimeConfig: {
-    neon: {
-      dbUrl: process.env.NUXT_NEON_DB_URL,
-    },
     public: {
       neon: {
-        apiUrl: process.env.NUXT_PUBLIC_NEON_API_URL,
-        authUrl: process.env.NUXT_PUBLIC_NEON_AUTH_URL,
-        jwksUrl: process.env.NUXT_PUBLIC_NEON_JWKS_URL,
+        apiUrl: '',
+        authUrl: '',
+        jwksUrl: '',
       },
     },
   },
