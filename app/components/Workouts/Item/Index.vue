@@ -16,13 +16,9 @@ defineProps<Workout>();
       <div class="flex-1">
         {{ date }}
       </div>
-      <UButton
-        label="Edit"
-        variant="link"
-        @click="$emit('edit')"
-      />
-      <WorkoutsItemDelete
+      <WorkoutsItemActions
         :date="date"
+        @edit="$emit('edit')"
         @delete="$emit('delete')"
       />
     </template>
