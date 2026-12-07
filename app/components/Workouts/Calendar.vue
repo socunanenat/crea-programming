@@ -70,11 +70,12 @@ async function deleteWorkout() {
 </script>
 
 <template>
-  <div class="flex flex-col">
+  <div class="min-h-0 flex-1 flex flex-col">
     <UCalendar
       v-model="date"
       :disabled="editing"
       preventDeselect
+      class="py-6"
     />
 
     <WorkoutsItemForm
@@ -89,6 +90,7 @@ async function deleteWorkout() {
       v-bind="dateWorkout"
       @edit="editing = true"
       @delete="deleteWorkout"
+      class="mb-4 overflow-y-auto"
     />
 
     <UButton v-else

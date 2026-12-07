@@ -6,6 +6,8 @@ defineProps<Workout>();
 <template>
   <UCard
     :ui="{
+      root: 'ring-primary divide-primary',
+      header: 'bg-primary-50 sticky top-0 z-50 py-3',
       title: 'flex items-center',
       body: 'flex flex-col',
     }"

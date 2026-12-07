@@ -3,16 +3,16 @@
 
 <template>
   <UApp>
-    <UHeader title="CREA" :toggle="false">
-      <template #right>
-        <AuthUser />
-      </template>
-    </UHeader>
+    <div class="h-dvh flex flex-col overflow-hidden">
+      <UHeader title="CREA" :toggle="false">
+        <template #right>
+          <AuthUser />
+        </template>
+      </UHeader>
 
-    <UMain>
-      <UPage>
+      <UMain class="min-h-0 flex-1 flex flex-col overflow-hidden">
         <slot />
-      </UPage>
-    </UMain>
+      </UMain>
+    </div>
   </UApp>
 </template>
