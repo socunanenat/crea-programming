@@ -1,102 +1,27 @@
 <script setup lang="ts">
-import { parseDate, today, getLocalTimeZone } from '@internationalized/date';
+import { CalendarDate } from '@internationalized/date';
 
-const client = useNeonClient();
-
-const date = shallowRef(today(getLocalTimeZone()));
-
-const editing = shallowRef(false);
-const workouts = useState<Workout[]>('workouts');
-
-const dateWorkout = computed(
-  () => workouts.value.find(
-    workout => parseDate(workout.date).compare(date.value) === 0
-  ),
-);
-
-function addWorkout() {
-  workouts.value.push({
-    date: date.value.toString(),
-    description: '',
-  });
-
-  editing.value = true;
-}
-
-async function saveWorkout(editedWorkout: WorkoutSchema) {
-  if (!dateWorkout.value) {
-    console.warn('Trying to save an empty workout.');
-    return;
-  }
-
-  const { data: workout, error } = await client
-    .from('workout')
-    .upsert({
-      ...dateWorkout.value,
-      ...editedWorkout,
-    }, {
-      onConflict: 'id',
-    })
-    .select()
-    .single();
-
-  if (error) {
-    return;
-  }
-
-  dateWorkout.value.id = workout?.id;
-  dateWorkout.value.description = workout?.description || '';
-  editing.value = false;
-}
-
-async function deleteWorkout() {
-  if (!dateWorkout.value?.id) {
-    console.warn('Trying to delete a non-existing workout.');
-    return;
-  }
-
-  await client
-    .from('workout')
-    .delete()
-    .eq('id', dateWorkout.value.id)
-    .select()
-    .single();
-
-  workouts.value.splice(
-    workouts.value.findIndex(({ id }) => id === dateWorkout.value?.id),
-    1,
-  );
-}
+const date = defineModel<CalendarDate>({ required: true });
+defineProps<{ editing: boolean }>();
 </script>
 
 <template>
-  <div class="min-h-0 flex-1 flex flex-col">
-    <UCalendar
-      v-model="date"
-      :disabled="editing"
-      preventDeselect
-      class="py-6"
+  <UCollapsible
+    defaultOpen
+    class="flex flex-col gap-2"
+  >
+    <UButton
+      :label="date.toString()"
+      block
     />
 
-    <WorkoutsItemForm
-      v-if="dateWorkout && editing"
-      v-bind="dateWorkout"
-      @discard="editing = false"
-      @submitted="saveWorkout"
-    />
-
-    <WorkoutsItem
-      v-else-if="dateWorkout"
-      v-bind="dateWorkout"
-      @edit="editing = true"
-      @delete="deleteWorkout"
-      class="mb-4 overflow-y-auto"
-    />
-
-    <UButton v-else
-      label="Add workout"
-      @click="addWorkout"
-      class="justify-center"
-    />
-  </div>
+    <template #content>
+      <UCalendar
+        v-model="date"
+        :weekStartsOn="1"
+        preventDeselect
+        :disabled="editing"
+      />
+    </template>
+  </UCollapsible>
 </template>

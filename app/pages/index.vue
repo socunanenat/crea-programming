@@ -15,6 +15,6 @@ useState('workouts', () => workouts);
 
 <template>
   <UContainer class="min-h-0 flex-1 flex flex-col">
-    <WorkoutsCalendar />
+    <Workouts />
   </UContainer>
 </template>
