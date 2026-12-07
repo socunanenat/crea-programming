@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { Workout } from '#shared/types/models';
-import type { EditorToolbarItem } from '@nuxt/ui';
 const { description } = defineProps<Workout>();
 
 const state = reactive<WorkoutSchema>({
@@ -22,7 +21,7 @@ const state = reactive<WorkoutSchema>({
           body: 'p-0 sm:p-0',
         }"
       >
-        <WorkoutsItemEditor v-model="state.description" />
+        <SharedEditor v-model="state.description" />
       </UCard>
     </UFormField>
 
