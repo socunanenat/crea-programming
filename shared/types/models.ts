@@ -15,4 +15,13 @@ export type Workout = {
   id?: number;
   date: string;
   description: string;
+  results: Result[];
+};
+
+export type Result = {
+  id?: number;
+  createdAt: string;
+  editedAt: string;
+  description: string;
+  userId: User['id'];
 };

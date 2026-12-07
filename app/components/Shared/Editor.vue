@@ -126,7 +126,7 @@ const items: EditorToolbarItem[][] = [
       :editor="editor"
       :items="items"
       layout="fixed"
-      class="p-2 justify-center border-b border-b-muted sticky top-0 bg-primary-50 z-50"
+      class="p-2 justify-center border-b border-b-primary sticky top-0 bg-primary-50 z-50"
     />
   </UEditor>
 </template>

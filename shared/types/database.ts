@@ -11,22 +11,25 @@ export type Database = {
     Tables: {
       result: {
         Row: {
-          date: string
+          created_at: string
           description: string | null
+          edited_at: string
           id: number
           user_id: number
           workout_id: number
         }
         Insert: {
-          date: string
+          created_at: string
           description?: string | null
+          edited_at: string
           id?: number
           user_id: number
           workout_id: number
         }
         Update: {
-          date?: string
+          created_at?: string
           description?: string | null
+          edited_at?: string
           id?: number
           user_id?: number
           workout_id?: number

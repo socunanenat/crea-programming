@@ -1,7 +1,18 @@
 <script setup lang="ts">
 const client = useNeonClient();
 
-const { data: workouts, error } = await client.from('workout').select().order('date');
+const { data: workouts, error } = await client.from('workout').select(`
+  id,
+  date,
+  description,
+  results:result(
+    id,
+    createdAt:created_at,
+    editedAt:edited_at,
+    description,
+    userId:user_id
+  )
+`).order('date');
 
 if (error) {
   throw createError({

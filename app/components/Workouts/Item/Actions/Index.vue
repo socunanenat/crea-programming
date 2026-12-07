@@ -11,4 +11,8 @@ const user = useState<User>('user');
     @edit="$emit('edit')"
     @delete="$emit('delete')"
   />
+  <WorkoutsItemActionsAthlete
+    v-else
+    :date="date"
+  />
 </template>

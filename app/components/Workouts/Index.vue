@@ -18,6 +18,7 @@ function addWorkout() {
   workouts.value.push({
     date: date.value.toString(),
     description: '',
+    results: [],
   });
 
   editing.value = true;

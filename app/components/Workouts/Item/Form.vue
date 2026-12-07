@@ -14,16 +14,17 @@ const state = reactive<WorkoutSchema>({
     @submit="({ data }) => $emit('submitted', data)"
     class="flex flex-col gap-3"
   >
-    <UFormField>
-      <UCard
-        class="max-h-100 overflow-scroll"
-        :ui="{
-          body: 'p-0 sm:p-0',
-        }"
-      >
+    <UCard
+      class="max-h-100 overflow-scroll"
+      :ui="{
+        root: 'ring-primary',
+        body: 'p-0 sm:p-0',
+      }"
+    >
+      <UFormField>
         <SharedEditor v-model="state.description" />
-      </UCard>
-    </UFormField>
+      </UFormField>
+    </UCard>
 
     <div class="flex gap-1 justify-end">
       <UButton

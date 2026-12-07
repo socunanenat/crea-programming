@@ -1,0 +1,40 @@
+<script setup lang="ts">
+import type { Result } from '#shared/types/models';
+const { description } = defineProps<Result>();
+
+const state = reactive<ResultSchema>({
+  description,
+});
+</script>
+
+<template>
+  <UForm
+    :schema="resultSchema"
+    :state="state"
+    @submit="({ data }) => $emit('submitted', data)"
+    class="flex flex-col gap-3"
+  >
+    <UCard
+      :ui="{
+        root: 'flex-1 ring-primary',
+        body: 'p-0 sm:p-0',
+      }"
+    >
+      <UFormField class="">
+        <SharedEditor v-model="state.description" />
+      </UFormField>
+    </UCard>
+
+    <div class="flex gap-1 justify-end">
+      <UButton
+        label="Discard"
+        variant="ghost"
+        @click="$emit('discard')"
+      />
+      <UButton
+        type="submit"
+        label="Save"
+      />
+    </div>
+  </UForm>
+</template>
