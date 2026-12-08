@@ -13,6 +13,7 @@ defineProps<{ error: NuxtError }>();
       <div>
         {{ error.statusText }}
       </div>
+      {{ error }}
     </div>
   </NuxtLayout>
 </template>
