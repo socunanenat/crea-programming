@@ -19,6 +19,9 @@ export default defineNuxtConfig({
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
       ],
+      meta: [
+        { name: 'theme-color', content: 'oklch(70.4% 0.14 182.503)' },
+      ],
     },
   },
 
