@@ -30,16 +30,17 @@ async function saveWorkout(editedWorkout: WorkoutSchema) {
     return;
   }
 
-  const { data: workout, error } = await client
-    .from('workout')
-    .upsert({
-      ...dateWorkout.value,
-      ...editedWorkout,
-    }, {
-      onConflict: 'id',
-    })
-    .select()
-    .single();
+  const table = client.from('workout');
+  const query = dateWorkout.value.id
+    ? table.update({
+        description: editedWorkout.description,
+      })
+      .eq('id', dateWorkout.value.id)
+    : table.insert({
+        date: dateWorkout.value.date,
+        description: editedWorkout.description,
+      });
+  const { data: workout, error } = await query.select().single();
 
   if (error) {
     return;

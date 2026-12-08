@@ -42,27 +42,21 @@ async function saveResult(editedResult: ResultSchema) {
     return;
   }
 
-  const { data, error } = result.value.id
-    ? await client
-      .from('result')
-      .update({
-        id: result.value.id,
+  const table = client.from('result');
+  const query = result.value.id
+    ? table.update({
         description: editedResult.description,
         edited_at: (new Date()).toISOString(),
       })
-      .select()
-      .single()
-    : await client
-      .from('result')
-      .insert({
+      .eq('id', result.value.id)
+    : table.insert({
         description: editedResult.description,
         created_at: (new Date()).toISOString(),
         edited_at: (new Date()).toISOString(),
         user_id: user.value.id,
         workout_id: workout.value.id,
-      })
-      .select()
-      .single();
+      });
+  const { data, error } = await query.select().single();
 
   if (error) {
     return;
