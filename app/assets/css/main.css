@@ -1,2 +1,6 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
+
+iframe#nl-badge-frame {
+  display: none;
+}
