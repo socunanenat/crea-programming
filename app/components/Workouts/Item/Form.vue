@@ -15,9 +15,8 @@ const state = reactive<WorkoutSchema>({
     class="flex flex-col gap-3"
   >
     <UCard
-      class="max-h-100 overflow-scroll"
       :ui="{
-        root: 'ring-primary',
+        root: 'ring-primary overflow-y-auto',
         body: 'p-0 sm:p-0',
       }"
     >

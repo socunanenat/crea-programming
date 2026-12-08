@@ -85,6 +85,7 @@ async function deleteWorkout() {
       v-bind="dateWorkout"
       @discard="editing = false"
       @submitted="saveWorkout"
+      class="p-1 pb-4 overflow-y-auto"
     />
 
     <WorkoutsItem
