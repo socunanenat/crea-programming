@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { parseDate, today, getLocalTimeZone } from '@internationalized/date';
+import { today, getLocalTimeZone } from '@internationalized/date';
 
 const client = useNeonClient();
 
@@ -10,7 +10,7 @@ const workouts = useState<Workout[]>('workouts');
 
 const dateWorkout = computed(
   () => workouts.value.find(
-    workout => parseDate(workout.date).compare(date.value) === 0
+    workout => workout.date === date.value.toString(),
   ),
 );
 
