@@ -72,20 +72,21 @@ async function deleteWorkout() {
 </script>
 
 <template>
-  <div class="min-h-0 flex-1 flex flex-col">
+  <UContainer class="py-6">
     <WorkoutsCalendar
       v-model="date"
       :workouts="workouts"
       :editing="editing"
-      class="py-6"
     />
+  </UContainer>
 
+  <UContainer class="min-h-0 flex-1 flex flex-col">
     <WorkoutsItemForm
       v-if="dateWorkout && editing"
       v-bind="dateWorkout"
       @discard="editing = false"
       @submitted="saveWorkout"
-      class="p-1 pb-4 overflow-y-auto"
+      class="p-0.5 pb-4 overflow-y-auto"
     />
 
     <WorkoutsItem
@@ -101,5 +102,5 @@ async function deleteWorkout() {
       @click="addWorkout"
       class="justify-center"
     />
-  </div>
+  </UContainer>
 </template>

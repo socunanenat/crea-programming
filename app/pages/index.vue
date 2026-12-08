@@ -25,7 +25,5 @@ useState('workouts', () => workouts);
 </script>
 
 <template>
-  <UContainer class="min-h-0 flex-1 flex flex-col">
-    <Workouts />
-  </UContainer>
+  <Workouts />
 </template>
