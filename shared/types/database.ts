@@ -55,18 +55,21 @@ export type Database = {
         Row: {
           email: string
           id: number
+          image: string | null
           role: Database["public"]["Enums"]["user_role"] | null
           user_id: string | null
         }
         Insert: {
           email: string
           id?: number
+          image?: string | null
           role?: Database["public"]["Enums"]["user_role"] | null
           user_id?: string | null
         }
         Update: {
           email?: string
           id?: number
+          image?: string | null
           role?: Database["public"]["Enums"]["user_role"] | null
           user_id?: string | null
         }

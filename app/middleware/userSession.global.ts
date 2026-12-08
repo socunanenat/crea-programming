@@ -7,7 +7,14 @@ export default defineNuxtRouteMiddleware(async (to) => {
 
   if (!session) return;
 
-  const { data } = await client.from('user').select().single();
+  const { data } = await client
+    .from('user')
+    .update({
+      image: session.user.image,
+    })
+    .eq('user_id', session.user.id)
+    .select()
+    .single();
 
   if (!data) {
     await client.auth.signOut();
