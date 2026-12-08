@@ -7,6 +7,8 @@ const { workouts } = defineProps<{
   editing: boolean;
 }>();
 
+const open = shallowRef(true);
+
 function showChip(day: DateValue) {
   return date.value.compare(day) !== 0 && workouts.some(({ date }) => date === day.toString())
 }
@@ -14,11 +16,12 @@ function showChip(day: DateValue) {
 
 <template>
   <UCollapsible
-    defaultOpen
+    v-model:open="open"
     class="flex flex-col gap-2"
   >
     <UButton
       :label="date.toString()"
+      :variant="open ? 'outline' : 'solid'"
       block
     />
 
