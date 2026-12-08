@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import type { Workout } from '#shared/types/models';
 defineProps<Workout>();
+defineEmits<{
+  (e: 'edit'): void;
+  (e: 'delete'): void;
+}>();
 </script>
 
 <template>

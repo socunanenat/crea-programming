@@ -1,7 +1,9 @@
 <script setup lang="ts">
 const { date } = defineProps<{ date: Workout['date'] }>();
 
-const emit = defineEmits(['close']);
+const emit = defineEmits<{
+  (e: 'close'): void;
+}>();
 
 const client = useNeonClient();
 

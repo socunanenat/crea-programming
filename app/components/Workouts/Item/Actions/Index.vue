@@ -1,5 +1,9 @@
 <script setup lang="ts">
 defineProps<{ date: Workout['date'] }>();
+defineEmits<{
+  (e: 'edit'): void;
+  (e: 'delete'): void;
+}>();
 
 const user = useState<User>('user');
 </script>

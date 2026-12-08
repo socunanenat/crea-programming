@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import type { Result } from '#shared/types/models';
 const { description } = defineProps<Result>();
+defineEmits<{
+  (e: 'submitted', data: ResultSchema): void;
+  (e: 'discard'): void;
+}>();
 
 const state = reactive<ResultSchema>({
   description,

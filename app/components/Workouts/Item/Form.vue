@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import type { Workout } from '#shared/types/models';
 const { description } = defineProps<Workout>();
+defineEmits<{
+  (e: 'submitted', data: WorkoutSchema): void;
+  (e: 'discard'): void;
+}>();
 
 const state = reactive<WorkoutSchema>({
   description,

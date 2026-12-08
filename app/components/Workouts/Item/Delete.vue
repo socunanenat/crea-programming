@@ -1,5 +1,8 @@
 <script setup lang="ts">
 defineProps<{ date: Workout['date'] }>();
+defineEmits<{
+  (e: 'delete'): void;
+}>();
 
 const open = shallowRef(false);
 </script>
