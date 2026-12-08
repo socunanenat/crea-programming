@@ -1,6 +1,10 @@
 <script setup lang="ts">
 const client = useNeonClient();
 
+useHead({
+  title: 'Workouts',
+});
+
 const { data: workouts, error } = await client.from('workout').select(`
   id,
   date,
