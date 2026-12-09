@@ -23,5 +23,5 @@ export type Result = {
   createdAt: string;
   editedAt: string;
   description: string;
-  userId: User['id'];
+  user: User;
 };
