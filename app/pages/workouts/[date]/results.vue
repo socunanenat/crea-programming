@@ -8,13 +8,25 @@ useHead({
 </script>
 
 <template>
-  <UContainer class="my-4 max-h-1/3 flex flex-col">
+  <UContainer>
+    <UButton
+      label="Back to workouts"
+      icon="i-lucide-chevron-left"
+      variant="link"
+      color="neutral"
+      to="/workouts"
+      class="py-4 px-0"
+    />
+  </UContainer>
+
+  <UContainer class="max-h-1/3 flex flex-col">
     <WorkoutsItem
       v-bind="workout"
       collapsible
       class="overflow-y-auto"
     />
   </UContainer>
+
   <UContainer class="flex-1 overflow-hidden flex flex-col">
     <UCard
       title="Results"

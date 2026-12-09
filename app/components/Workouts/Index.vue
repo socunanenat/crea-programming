@@ -13,6 +13,7 @@ const dateWorkout = computed(
     workout => workout.date === date.value.toString(),
   ),
 );
+const withResults = computed(() => dateWorkout.value?.results.length !== 0);
 
 function addWorkout() {
   workouts.value.push({
@@ -80,27 +81,39 @@ async function deleteWorkout() {
     />
   </UContainer>
 
-  <UContainer class="min-h-0 flex-1 flex flex-col">
+  <UContainer v-if="dateWorkout && editing" class="min-h-0 flex-1 flex flex-col">
     <WorkoutsItemForm
-      v-if="dateWorkout && editing"
       v-bind="dateWorkout"
       @discard="editing = false"
       @submitted="saveWorkout"
-      class="p-0.5 pb-4 overflow-y-auto"
+      class="p-0.5 overflow-y-auto"
     />
+  </UContainer>
 
+  <UContainer v-else-if="dateWorkout" class="min-h-0 flex-1 flex flex-col gap-4">
     <WorkoutsItem
-      v-else-if="dateWorkout"
       v-bind="dateWorkout"
       @edit="editing = true"
       @delete="deleteWorkout"
-      class="mb-4 overflow-y-auto"
+      class="overflow-y-auto"
     />
 
-    <UButton v-else
+    <UButton
+      :label="withResults ? 'Show results' : 'No results yet'"
+      :variant="withResults ? 'solid' : 'outline'"
+      size="xl"
+      :disabled="!withResults"
+      :to="`/workouts/${date}/results`"
+      class="justify-center py-3 rounded-lg"
+    />
+  </UContainer>
+
+  <UContainer v-else class="flex flex-col">
+    <UButton
       label="Add workout"
+      size="xl"
       @click="addWorkout"
-      class="justify-center"
+      class="justify-center py-3 rounded-lg"
     />
   </UContainer>
 </template>
