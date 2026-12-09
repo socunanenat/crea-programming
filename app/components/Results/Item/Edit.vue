@@ -70,12 +70,10 @@ async function saveResult(editedResult: ResultSchema) {
 </script>
 
 <template>
-  <div class="h-full p-4">
-    <ResultsItemForm
-      v-bind="result!"
-      @discard="$emit('close')"
-      @submitted="saveResult"
-      class="h-full"
-    />
-  </div>
+  <ResultsItemForm
+    v-bind="result!"
+    @discard="$emit('close')"
+    @submitted="saveResult"
+    class="p-0.5 overflow-y-auto"
+  />
 </template>

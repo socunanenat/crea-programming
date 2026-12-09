@@ -8,10 +8,10 @@ const open = shallowRef(false);
   <UDrawer
     v-model:open="open"
     :title="date.toString()"
-    :modal="false"
     :ui="{
-      content: 'max-h-2/3',
-      container: 'h-full',
+      content: 'max-h-2/3 bg-neutral-50',
+      container: 'overflow-y-hidden',
+      body: 'flex flex-col overflow-y-auto',
     }"
   >
     <UButton

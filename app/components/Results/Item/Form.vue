@@ -20,11 +20,11 @@ const state = reactive<ResultSchema>({
   >
     <UCard
       :ui="{
-        root: 'flex-1 ring-primary',
+        root: 'ring-primary overflow-auto',
         body: 'p-0 sm:p-0',
       }"
     >
-      <UFormField class="">
+      <UFormField>
         <SharedEditor v-model="state.description" />
       </UFormField>
     </UCard>
