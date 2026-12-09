@@ -7,6 +7,7 @@ const date = shallowRef(today(getLocalTimeZone()));
 
 const editing = shallowRef(false);
 const workouts = useState<Workout[]>('workouts');
+const user = useState<User>('user');
 
 const dateWorkout = computed(
   () => workouts.value.find(
@@ -105,7 +106,7 @@ async function deleteWorkout() {
     />
   </UContainer>
 
-  <UContainer v-else class="flex flex-col">
+  <UContainer v-else-if="['admin', 'coach'].includes(user.role)" class="flex flex-col">
     <UButton
       label="Add workout"
       size="xl"
