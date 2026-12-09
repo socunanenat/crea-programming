@@ -21,7 +21,7 @@ const open = shallowRef(false);
     />
 
     <template #content>
-      <div class="flex flex-col">
+      <div class="flex flex-col gap-3">
         <div>
           This will delete workout from day <span class="font-medium">{{ date }}</span>.
         </div>

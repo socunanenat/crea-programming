@@ -53,20 +53,17 @@ async function saveWorkout(editedWorkout: WorkoutSchema) {
 }
 
 async function deleteWorkout() {
-  if (!dateWorkout.value?.id) {
-    console.warn('Trying to delete a non-existing workout.');
-    return;
-  }
-
-  await client
+  if (dateWorkout.value?.id) {
+    await client
     .from('workout')
     .delete()
     .eq('id', dateWorkout.value.id)
     .select()
     .single();
+  }
 
   workouts.value.splice(
-    workouts.value.findIndex(({ id }) => id === dateWorkout.value?.id),
+    workouts.value.findIndex(({ date }) => date === dateWorkout.value?.date),
     1,
   );
 }
