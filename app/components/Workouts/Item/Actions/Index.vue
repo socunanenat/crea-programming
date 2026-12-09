@@ -22,14 +22,16 @@ const user = useState<User>('user');
     :class="{ 'rotate-180': open }"
     @click="$emit('toggle-collapse')"
   />
-  <WorkoutsItemActionsCoach
-    v-else-if="user.role === 'coach'"
-    :date="date"
-    @edit="$emit('edit')"
-    @delete="$emit('delete')"
-  />
-  <WorkoutsItemActionsAthlete
-    v-else
-    :date="date"
-  />
+  <template v-else>
+    <WorkoutsItemActionsAthlete
+      v-if="['admin', 'athlete'].includes(user.role)"
+      :date="date"
+    />
+    <WorkoutsItemActionsCoach
+      v-if="['admin', 'coach'].includes(user.role)"
+      :date="date"
+      @edit="$emit('edit')"
+      @delete="$emit('delete')"
+    />
+  </template>
 </template>

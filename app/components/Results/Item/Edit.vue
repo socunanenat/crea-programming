@@ -18,9 +18,7 @@ const workout = computed(
 
 const result = computed(
   () => workout.value.results.find(
-    result => {
-      return result.userId === user.value.id
-    },
+    result => result.user.id === user.value.id,
   ),
 );
 
@@ -28,7 +26,7 @@ if (!result.value) {
   workout.value.results.push({
     createdAt: '',
     editedAt: '',
-    userId: user.value.id,
+    user: user.value,
     description: '',
   });
 }
