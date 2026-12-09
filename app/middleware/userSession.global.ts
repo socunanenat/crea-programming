@@ -10,6 +10,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
   const { data } = await client
     .from('user')
     .update({
+      name: session.user.name,
       image: session.user.image,
     })
     .eq('user_id', session.user.id)

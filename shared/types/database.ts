@@ -56,6 +56,7 @@ export type Database = {
           email: string
           id: number
           image: string | null
+          name: string
           role: Database["public"]["Enums"]["user_role"] | null
           user_id: string | null
         }
@@ -63,6 +64,7 @@ export type Database = {
           email: string
           id?: number
           image?: string | null
+          name: string
           role?: Database["public"]["Enums"]["user_role"] | null
           user_id?: string | null
         }
@@ -70,6 +72,7 @@ export type Database = {
           email?: string
           id?: number
           image?: string | null
+          name?: string
           role?: Database["public"]["Enums"]["user_role"] | null
           user_id?: string | null
         }
