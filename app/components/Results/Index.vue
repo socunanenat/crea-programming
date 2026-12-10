@@ -12,7 +12,10 @@ const items = computed(() => results.map(result => ({
   <UAccordion
     :items="items"
     :ui="{
+      root: 'min-h-0 flex-1 flex flex-col overflow-y-hidden',
       trigger: 'gap-3',
+      item: 'flex flex-col overflow-hidden data-[state=open]:flex-1 data-[state=open]:min-h-0',
+      content: 'min-h-0 flex-1 flex flex-col overflow-y-auto',
     }"
   >
     <template #leading="{ item }">
@@ -21,7 +24,7 @@ const items = computed(() => results.map(result => ({
 
     <template #content="{ item }">
       <Suspense>
-        <Markdown :value="item.content || ''" unwrap="p" />
+        <Markdown :value="item.content || ''" />
       </Suspense>
     </template>
   </UAccordion>

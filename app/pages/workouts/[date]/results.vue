@@ -31,7 +31,8 @@ useHead({
     <UCard
       title="Results"
       :ui="{
-        root: 'bg-inherit ring-0 divide-primary',
+        root: 'bg-inherit ring-0 divide-primary flex flex-col',
+        body: 'pb-0 overflow-y-hidden flex flex-col',
       }"
     >
       <Results :results="results" />
