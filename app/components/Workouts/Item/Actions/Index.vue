@@ -1,11 +1,10 @@
 <script setup lang="ts">
 defineProps<{
-  date: Workout['date'];
+  workout: Workout;
   collapsible: boolean;
   open: boolean;
 }>();
 defineEmits<{
-  (e: 'edit'): void;
   (e: 'delete'): void;
   (e: 'toggle-collapse'): void;
 }>();
@@ -25,12 +24,11 @@ const user = useState<User>('user');
   <template v-else>
     <WorkoutsItemActionsAthlete
       v-if="['admin', 'athlete'].includes(user.role)"
-      :date="date"
+      :workout="workout"
     />
     <WorkoutsItemActionsCoach
       v-if="['admin', 'coach'].includes(user.role)"
-      :date="date"
-      @edit="$emit('edit')"
+      :date="workout.date"
       @delete="$emit('delete')"
     />
   </template>

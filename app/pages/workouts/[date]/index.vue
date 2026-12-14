@@ -1,5 +1,31 @@
 <script setup lang="ts">
-navigateTo({ name: 'workouts-date-results' });
+const { workout } = defineProps<{ workout?: Workout }>();
+defineEmits<{
+  (e: 'delete'): void;
+}>();
+
+const user = useState<User>('user');
 </script>
 
-<template />
+<template>
+  <UContainer v-if="workout" class="min-h-0 flex-1 flex flex-col gap-4">
+    <WorkoutsItem
+      v-bind="workout"
+      @delete="$emit('delete')"
+      class="overflow-y-auto"
+    />
+
+    <WorkoutsResults
+      :results="workout.results"
+    />
+  </UContainer>
+
+  <UContainer v-else-if="['admin', 'coach'].includes(user.role)" class="flex flex-col">
+    <UButton
+      label="Add workout"
+      size="xl"
+      class="justify-center py-3 rounded-lg"
+      :to="{ name: 'workouts-date-edit' }"
+    />
+  </UContainer>
+</template>

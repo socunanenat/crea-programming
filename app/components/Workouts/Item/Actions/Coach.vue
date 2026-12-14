@@ -1,7 +1,6 @@
 <script setup lang="ts">
 defineProps<{ date: Workout['date'] }>();
 defineEmits<{
-  (e: 'edit'): void;
   (e: 'delete'): void;
 }>();
 </script>
@@ -10,7 +9,7 @@ defineEmits<{
   <UButton
     label="Edit"
     variant="link"
-    @click="$emit('edit')"
+    :to="{ name: 'workouts-date-edit' }"
   />
   <WorkoutsItemDelete
     :date="date"

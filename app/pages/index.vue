@@ -3,7 +3,9 @@ useHead({
   title: 'Home',
 });
 
-navigateTo('/workouts');
+const today = (new Date()).toISOString().split('T')[0];
+
+navigateTo(`/workouts/${today}`);
 </script>
 
 <template />

@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import type { Workout } from '#shared/types/models';
-defineProps<Workout & { collapsible?: boolean }>();
+const workout = defineProps<Workout>();
 defineEmits<{
-  (e: 'edit'): void;
   (e: 'delete'): void;
 }>();
 
@@ -22,10 +21,9 @@ const open = shallowRef(true);
         {{ date }}
       </div>
       <WorkoutsItemActions
-        :collapsible
+        :collapsible="false"
         :open
-        :date="date"
-        @edit="$emit('edit')"
+        :workout="workout"
         @delete="$emit('delete')"
         @toggle-collapse="open = !open"
       />

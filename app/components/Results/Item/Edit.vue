@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { date } = defineProps<{ date: Workout['date'] }>();
+const { workout } = defineProps<{ workout: Workout }>();
 
 const emit = defineEmits<{
   (e: 'close'): void;
@@ -8,22 +8,15 @@ const emit = defineEmits<{
 const client = useNeonClient();
 
 const user = useState<User>('user');
-const workouts = useState<Workout[]>('workouts');
-
-const workout = computed(
-  () => workouts.value.find(
-    workout => workout.date === date,
-  )!,
-);
 
 const result = computed(
-  () => workout.value.results.find(
+  () => workout.results.find(
     result => result.user.id === user.value.id,
   ),
 );
 
 if (!result.value) {
-  workout.value.results.push({
+  workout.results.push({
     createdAt: '',
     editedAt: '',
     user: user.value,
@@ -37,7 +30,7 @@ async function saveResult(editedResult: ResultSchema) {
     return;
   }
 
-  if (!workout.value.id) {
+  if (!workout.id) {
     console.warn('Trying to save a result with no workout id.');
     return;
   }
@@ -54,7 +47,7 @@ async function saveResult(editedResult: ResultSchema) {
         created_at: (new Date()).toISOString(),
         edited_at: (new Date()).toISOString(),
         user_id: user.value.id,
-        workout_id: workout.value.id,
+        workout_id: workout.id,
       });
   const { data, error } = await query.select().single();
 

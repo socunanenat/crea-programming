@@ -2,12 +2,13 @@
 const client = useNeonClient();
 
 const route = useRoute();
+const date = computed(() => route.params.date as string);
 
 useHead({
-  title: `Workout ${route.params.date}`,
+  title: `Workout ${date.value}`,
 });
 
-const { data: workout, error } = await client.from('workout').select(`
+const { data, error } = await client.from('workout').select(`
   id,
   date,
   description,
@@ -24,7 +25,7 @@ const { data: workout, error } = await client.from('workout').select(`
       role
     )
   )
-`).eq('date', route.params.date as string).single();
+`).order('date');
 
 if (error) {
   throw createError({
@@ -32,8 +33,84 @@ if (error) {
     statusText: error.message,
   });
 }
+
+const workouts = ref<Workout[]>(data || []);
+const workout = computed<Workout | undefined>(
+  () => workouts.value.find(
+    workout => workout.date === date.value,
+  ),
+);
+
+function addWorkout() {
+  workouts.value.push({
+    date: date.value,
+    description: '',
+    results: [],
+  });
+}
+
+function removeWorkout() {
+  workouts.value.splice(
+    workouts.value.findIndex(({ date }) => date === workout.value?.date),
+    1,
+  );
+}
+
+async function saveWorkout(editedWorkout: WorkoutSchema) {
+  if (!workout.value) {
+    console.warn('Trying to save an empty workout.');
+    return;
+  }
+
+  const table = client.from('workout');
+  const query = workout.value?.id
+    ? table.update({
+        description: editedWorkout.description,
+      })
+      .eq('id', workout.value.id)
+    : table.insert({
+        date: date.value,
+        description: editedWorkout.description,
+      });
+  const { data, error } = await query.select().single();
+
+  if (error) {
+    return;
+  }
+
+  workout.value.id = data?.id;
+  workout.value.description = data?.description || '';
+
+  navigateTo({ name: 'workouts-date' });
+}
+
+async function deleteWorkout() {
+  if (workout.value?.id) {
+    await client
+      .from('workout')
+      .delete()
+      .eq('id', workout.value.id)
+      .select()
+      .single();
+  }
+
+  removeWorkout();
+}
 </script>
 
 <template>
-  <NuxtPage v-bind="workout" />
+  <UContainer>
+    <WorkoutsCalendar
+      :date="date"
+      :workouts="workouts"
+    />
+  </UContainer>
+
+  <NuxtPage
+    :workout="workout"
+    @add="addWorkout"
+    @remove="!workout?.id && removeWorkout()"
+    @save="saveWorkout"
+    @delete="deleteWorkout"
+  />
 </template>

@@ -57,7 +57,7 @@ export type Database = {
           id: number
           image: string | null
           name: string
-          role: Database["public"]["Enums"]["user_role"] | null
+          role: Database["public"]["Enums"]["user_role"]
           user_id: string | null
         }
         Insert: {
@@ -65,7 +65,7 @@ export type Database = {
           id?: number
           image?: string | null
           name: string
-          role?: Database["public"]["Enums"]["user_role"] | null
+          role: Database["public"]["Enums"]["user_role"]
           user_id?: string | null
         }
         Update: {
@@ -73,7 +73,7 @@ export type Database = {
           id?: number
           image?: string | null
           name?: string
-          role?: Database["public"]["Enums"]["user_role"] | null
+          role?: Database["public"]["Enums"]["user_role"]
           user_id?: string | null
         }
         Relationships: []

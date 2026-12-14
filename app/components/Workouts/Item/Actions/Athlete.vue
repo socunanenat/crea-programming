@@ -1,5 +1,5 @@
 <script setup lang="ts">
-defineProps<{ date: Workout['date'] }>();
+defineProps<{ workout: Workout }>();
 
 const open = shallowRef(false);
 </script>
@@ -7,7 +7,7 @@ const open = shallowRef(false);
 <template>
   <UDrawer
     v-model:open="open"
-    :title="date.toString()"
+    :title="workout.date.toString()"
     :ui="{
       content: 'max-h-2/3 bg-neutral-50',
       container: 'overflow-y-hidden',
@@ -20,7 +20,7 @@ const open = shallowRef(false);
 
     <template #body>
       <ResultsItemEdit
-        :date="date"
+        :workout="workout"
         @close="open = false"
       />
     </template>

@@ -7,7 +7,7 @@ defineEmits<{
 }>();
 
 const state = reactive<ResultSchema>({
-  description,
+  description: description || '',
 });
 </script>
 

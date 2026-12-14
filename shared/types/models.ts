@@ -1,4 +1,5 @@
 export type UserRole =
+  | 'admin'
   | 'coach'
   | 'athlete'
 ;
@@ -14,7 +15,7 @@ export type User = {
 export type Workout = {
   id?: number;
   date: string;
-  description: string;
+  description: string | null;
   results: Result[];
 };
 
@@ -22,6 +23,6 @@ export type Result = {
   id?: number;
   createdAt: string;
   editedAt: string;
-  description: string;
+  description: string | null;
   user: User;
 };

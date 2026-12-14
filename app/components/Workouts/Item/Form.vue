@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import type { Workout } from '#shared/types/models';
-const { description } = defineProps<Workout>();
+const { description } = defineProps<{ description: Workout['description'] }>();
 defineEmits<{
   (e: 'submitted', data: WorkoutSchema): void;
   (e: 'discard'): void;
 }>();
 
 const state = reactive<WorkoutSchema>({
-  description,
+  description: description || '',
 });
 </script>
 
@@ -34,6 +34,7 @@ const state = reactive<WorkoutSchema>({
         label="Discard"
         variant="ghost"
         @click="$emit('discard')"
+        :to="{ name: 'workouts-date' }"
       />
       <UButton
         type="submit"
