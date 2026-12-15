@@ -117,7 +117,6 @@ const items: EditorToolbarItem[][] = [
     v-model="description"
     content-type="markdown"
     v-slot="{ editor }"
-    class="w-full"
     :ui="{
       base: 'p-6',
     }"

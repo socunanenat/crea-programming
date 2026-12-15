@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import type { Result } from '#shared/types/models';
-const { description } = defineProps<Result>();
+const { description } = defineProps<{ description: Result['description'] }>();
 defineEmits<{
   (e: 'submitted', data: ResultSchema): void;
   (e: 'discard'): void;
@@ -24,7 +23,7 @@ const state = reactive<ResultSchema>({
         body: 'p-0 sm:p-0',
       }"
     >
-      <UFormField>
+      <UFormField name="description" required>
         <SharedEditor v-model="state.description" />
       </UFormField>
     </UCard>

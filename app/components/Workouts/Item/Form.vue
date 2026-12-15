@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { Workout } from '#shared/types/models';
 const { description } = defineProps<{ description: Workout['description'] }>();
 defineEmits<{
   (e: 'submitted', data: WorkoutSchema): void;
@@ -24,7 +23,7 @@ const state = reactive<WorkoutSchema>({
         body: 'p-0 sm:p-0',
       }"
     >
-      <UFormField>
+      <UFormField name="description" required>
         <SharedEditor v-model="state.description" />
       </UFormField>
     </UCard>

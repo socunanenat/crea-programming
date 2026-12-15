@@ -8,6 +8,11 @@ useHead({
   title: `Workout ${date.value}`,
 });
 
+const openResultEditor = shallowRef(false);
+provide('openResultEditor', () => {
+  openResultEditor.value = true;
+});
+
 const { data, error } = await client.from('workout').select(`
   id,
   date,
@@ -78,8 +83,8 @@ async function saveWorkout(editedWorkout: WorkoutSchema) {
     return;
   }
 
-  workout.value.id = data?.id;
-  workout.value.description = data?.description || '';
+  workout.value.id = data.id;
+  workout.value.description = data.description || '';
 
   navigateTo({ name: 'workouts-date' });
 }
@@ -112,5 +117,12 @@ async function deleteWorkout() {
     @remove="!workout?.id && removeWorkout()"
     @save="saveWorkout"
     @delete="deleteWorkout"
+  />
+
+  <NuxtPage
+    v-if="!!workout"
+    name="edit-result"
+    :workout="workout"
+    v-model="openResultEditor"
   />
 </template>
