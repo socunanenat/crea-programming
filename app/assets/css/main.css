@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
+body {
+  @apply bg-neutral-50;
+}
+
 iframe#nl-badge-frame {
   display: none;
 }

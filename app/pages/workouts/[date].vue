@@ -104,20 +104,22 @@ async function deleteWorkout() {
 </script>
 
 <template>
-  <UContainer>
-    <WorkoutsCalendar
-      :date="date"
-      :workouts="workouts"
+  <UContainer class="px-0 sm:px-0 lg:px-0 flex-1 flex flex-col md:flex-row overflow-y-hidden md:overflow-y gap-4">
+    <UContainer class="md:w-auto">
+      <WorkoutsCalendar
+        :date="date"
+        :workouts="workouts"
+      />
+    </UContainer>
+
+    <NuxtPage
+      :workout="workout"
+      @add="addWorkout"
+      @remove="!workout?.id && removeWorkout()"
+      @save="saveWorkout"
+      @delete="deleteWorkout"
     />
   </UContainer>
-
-  <NuxtPage
-    :workout="workout"
-    @add="addWorkout"
-    @remove="!workout?.id && removeWorkout()"
-    @save="saveWorkout"
-    @delete="deleteWorkout"
-  />
 
   <NuxtPage
     v-if="!!workout"

@@ -8,7 +8,7 @@ const user = useState<User>('user');
 </script>
 
 <template>
-  <UContainer v-if="workout" class="min-h-0 flex-1 flex flex-col gap-4">
+  <UContainer v-if="workout" class="min-h-0 md:min-h-auto my-1 flex flex-col gap-4">
     <WorkoutsItem
       v-bind="workout"
       @delete="$emit('delete')"

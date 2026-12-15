@@ -23,6 +23,7 @@ function showChip(day: DateValue) {
       :label="date.toString()"
       :variant="open ? 'outline' : 'solid'"
       block
+      class="md:hidden"
     />
 
     <template #content>
