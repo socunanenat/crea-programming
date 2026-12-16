@@ -5,8 +5,7 @@ defineProps<{
   open: boolean;
 }>();
 defineEmits<{
-  (e: 'delete'): void;
-  (e: 'toggle-collapse'): void;
+  (e: 'delete' | 'toggle-collapse'): void;
 }>();
 
 const user = useState<User>('user');

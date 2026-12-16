@@ -11,8 +11,8 @@ const user = useState<User>('user');
   <UContainer v-if="workout" class="min-h-0 md:min-h-auto my-1 flex flex-col gap-4">
     <WorkoutsItem
       v-bind="workout"
-      @delete="$emit('delete')"
       class="overflow-y-auto"
+      @delete="$emit('delete')"
     />
 
     <WorkoutsResults

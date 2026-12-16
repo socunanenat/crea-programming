@@ -2,8 +2,11 @@
 const { workout } = defineProps<{
   workout: Workout;
 }>();
+defineEmits<{
+  (e: 'add' | 'remove'): void;
+}>();
 
-const open = defineModel({ default: false });
+const open = defineModel<boolean>({ default: false });
 const user = useState<User>('user');
 
 const client = useNeonClient();
@@ -13,22 +16,6 @@ const result = computed(
     result => result.user.id === user.value.id,
   ),
 );
-
-function addResult() {
-  workout.results.push({
-    createdAt: '',
-    editedAt: '',
-    user: user.value,
-    description: '',
-  });
-}
-
-function removeResult() {
-  workout.results.splice(
-    workout.results.findIndex(result => result.user.id === user.value.id),
-    1,
-  );
-}
 
 async function saveResult(editedResult: ResultSchema) {
   if (!result.value) {
@@ -91,15 +78,15 @@ async function saveResult(editedResult: ResultSchema) {
       container: 'overflow-y-hidden',
       body: 'flex flex-col overflow-y-auto',
     }"
-    @after:enter="!result && addResult()"
-    @close="!result?.id && removeResult()"
+    @after:enter="!result && $emit('add')"
+    @close="!result?.id && $emit('remove')"
   >
     <template #body>
       <ResultsItemForm
         :description="result?.description ?? ''"
+        class="p-0.5 overflow-y-auto"
         @discard="open = false"
         @submitted="saveResult"
-        class="p-0.5 overflow-y-auto"
       />
     </template>
   </UDrawer>

@@ -9,5 +9,3 @@ if (import.meta.client) {
   await navigateTo(route.query.referer as string, { replace: true });
 }
 </script>
-
-<template />

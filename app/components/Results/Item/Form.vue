@@ -14,8 +14,8 @@ const state = reactive<ResultSchema>({
   <UForm
     :schema="resultSchema"
     :state="state"
-    @submit="({ data }) => $emit('submitted', data)"
     class="flex flex-col gap-3"
+    @submit="({ data }) => $emit('submitted', data)"
   >
     <UCard
       :ui="{

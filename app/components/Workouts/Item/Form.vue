@@ -14,8 +14,8 @@ const state = reactive<WorkoutSchema>({
   <UForm
     :schema="workoutSchema"
     :state="state"
-    @submit="({ data }) => $emit('submitted', data)"
     class="flex flex-col gap-3"
+    @submit="({ data }) => $emit('submitted', data)"
   >
     <UCard
       :ui="{
@@ -32,8 +32,8 @@ const state = reactive<WorkoutSchema>({
       <UButton
         label="Discard"
         variant="ghost"
-        @click="$emit('discard')"
         :to="{ name: 'workouts-date' }"
+        @click="$emit('discard')"
       />
       <UButton
         type="submit"

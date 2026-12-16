@@ -2,6 +2,7 @@
 const client = useNeonClient();
 
 const route = useRoute();
+const user = useState<User>('user');
 const date = computed(() => route.params.date as string);
 
 useHead({
@@ -61,6 +62,32 @@ function removeWorkout() {
   );
 }
 
+function addResult() {
+  if (!workout.value) {
+    console.warn('Trying to add a result to an empty workout.');
+    return;
+  }
+
+  workout.value.results.push({
+    createdAt: '',
+    editedAt: '',
+    user: user.value,
+    description: '',
+  });
+}
+
+function removeResult() {
+  if (!workout.value) {
+    console.warn('Trying to remove a result from an empty workout.');
+    return;
+  }
+
+  workout.value.results.splice(
+    workout.value.results.findIndex(result => result.user.id === user.value.id),
+    1,
+  );
+}
+
 async function saveWorkout(editedWorkout: WorkoutSchema) {
   if (!workout.value) {
     console.warn('Trying to save an empty workout.');
@@ -104,7 +131,7 @@ async function deleteWorkout() {
 </script>
 
 <template>
-  <UContainer class="px-0 sm:px-0 lg:px-0 flex-1 flex flex-col md:flex-row overflow-y-hidden md:overflow-y gap-4">
+  <UContainer class="px-0 sm:px-0 lg:px-0 flex-1 flex flex-col md:flex-row overflow-y-hidden gap-4">
     <UContainer class="md:w-auto">
       <WorkoutsCalendar
         :date="date"
@@ -119,12 +146,14 @@ async function deleteWorkout() {
       @save="saveWorkout"
       @delete="deleteWorkout"
     />
-  </UContainer>
 
-  <NuxtPage
-    v-if="!!workout"
-    name="edit-result"
-    :workout="workout"
-    v-model="openResultEditor"
-  />
+    <NuxtPage
+      v-if="!!workout"
+      v-model="openResultEditor"
+      name="edit-result"
+      :workout="workout"
+      @add="addResult"
+      @remove="removeResult"
+    />
+  </UContainer>
 </template>

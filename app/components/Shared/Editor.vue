@@ -114,9 +114,9 @@ const items: EditorToolbarItem[][] = [
 
 <template>
   <UEditor
+    v-slot="{ editor }"
     v-model="description"
     content-type="markdown"
-    v-slot="{ editor }"
     :ui="{
       base: 'p-6',
     }"

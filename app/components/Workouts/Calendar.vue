@@ -29,10 +29,10 @@ function showChip(day: DateValue) {
     <template #content>
       <UCalendar
         v-model="calendarDate"
-        :weekStartsOn="1"
-        preventDeselect
+        :week-starts-on="1"
+        prevent-deselect
         :disabled="false"
-        @update:modelValue="navigateTo(`/workouts/${calendarDate.toString()}`)"
+        @update:model-value="navigateTo(`/workouts/${calendarDate.toString()}`)"
       >
         <template #day="{ day }">
           <UChip :show="showChip(day)" color="secondary">
